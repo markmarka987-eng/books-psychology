@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Книга 4 — Том 1 — Глава 8</title>
+<style>
+
+@page {
+    size: 155mm 217mm;
+    margin: 22mm 18mm 28mm 22mm;
+}
+
+:root {
+    --ink: #1c1c1e;
+    --gold: #a07830;
+    --gold-light: #d4a853;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --border: #e2ddd5;
+    --muted: #6b6560;
+    --accent-bg: #f0ebe0;
+    --bq-bg: #faf8f3;
+    --cb-bg: #f0f4fc;
+    --cb-border: #1a4a8a;
+    --cb2-bg: #fff6ed;
+    --cb2-border: #c05a00;
+    --heading-inset: 8mm;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: white;
+    color: var(--ink);
+    font-size: 10pt;
+    line-height: 1.65;
+}
+
+.title-page {
+    text-align: center;
+    padding: 45mm var(--heading-inset) 35mm;
+    background: var(--ink);
+    color: #f0ebe0;
+    margin: -22mm -22mm 0 -22mm;
+    padding-left: calc(22mm + var(--heading-inset));
+    padding-right: calc(22mm + var(--heading-inset));
+    page-break-after: always;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.tp-school  { font-family: Arial, sans-serif; font-size: 8pt; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 18px; }
+.tp-authors { font-size: 10pt; color: #c8c0b0; margin-bottom: 6px; }
+.tp-series  { font-size: 13pt; font-weight: bold; margin: 12px 0 4px; }
+.tp-booksub { font-size: 9pt; color: #908070; font-style: italic; margin-bottom: 18px; }
+.tp-chapnum { font-family: Arial, sans-serif; font-size: 8pt; letter-spacing: 2px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 8px; }
+.tp-title   { font-size: 18pt; font-weight: normal; line-height: 1.3; margin: 0 0 10px; }
+.tp-sub     { font-size: 10pt; color: #b0a090; font-style: italic; margin-bottom: 4px; }
+.tp-sub2    { font-size: 8pt; color: #807060; font-style: italic; }
+.tp-year    { margin-top: 22px; font-family: Arial, sans-serif; font-size: 9pt; color: #604030; }
+
+main { max-width: 100%; padding: 0; }
+
+p {
+    margin-bottom: 0.8em;
+    text-align: justify;
+    text-indent: 1.2em;
+    orphans: 99;
+    widows: 99;
+    break-inside: avoid;
+}
+p:first-child, h2 + p, h3 + p, .ornament + p, .box-principle + p,
+.box-note + p, .box-author + p, .epigraph-block + p,
+.reader-note + p, .echo-block + p, .chapter-divider + div + p,
+blockquote + p { text-indent: 0; }
+
+.sec-label {
+    font-family: Arial, sans-serif;
+    font-size: 7pt;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-top: 28px;
+    margin-bottom: 3px;
+    padding-left: var(--heading-inset);
+    padding-right: var(--heading-inset);
+}
+h2.sec {
+    font-size: 11pt;
+    font-weight: bold;
+    margin: 3px 0 10px;
+    color: var(--ink);
+    border-left: 3px solid var(--gold);
+    padding-left: calc(var(--heading-inset) + 10px);
+    padding-right: var(--heading-inset);
+    break-after: avoid;
+    break-inside: avoid;
+}
+h3.ssec {
+    font-size: 10pt;
+    font-weight: bold;
+    margin: 18px 0 8px;
+    color: var(--ink);
+    padding-left: var(--heading-inset);
+    padding-right: var(--heading-inset);
+    break-after: avoid;
+    break-inside: avoid;
+}
+
+.ornament { text-align: center; color: var(--gold-light); margin: 18px 0; font-size: 10pt; letter-spacing: 6px; break-inside: avoid; }
+.epigraph-cross { text-align: center; font-size: 14pt; color: var(--gold-light); margin: 14px 0 8px; }
+.epigraph-block { margin: 14px 0 18px; break-inside: avoid; }
+.epigraph { border-left: 2px solid var(--gold-light); padding: 6px 12px 6px 10px; margin-bottom: 6px; background: var(--bq-bg); border-radius: 0 2px 2px 0; break-inside: avoid; }
+.eq { font-style: italic; color: #3a2c18; font-size: 9.5pt; }
+.esrc { font-family: Arial, sans-serif; font-size: 7pt; color: var(--muted); margin-top: 3px; }
+
+blockquote.pq { border-left: 2px solid var(--gold); padding: 8px 12px; margin: 12px 0; background: var(--accent-bg); font-style: italic; color: #4a3810; font-size: 9.5pt; break-inside: avoid; }
+blockquote.pq .attr { font-family: Arial, sans-serif; font-size: 7pt; font-style: normal; color: var(--muted); margin-top: 4px; display: block; }
+
+.box-principle { background: var(--surface); border: 1px solid var(--border); border-top: 2px solid var(--gold); padding: 10px 12px; margin: 14px 0; border-radius: 2px; break-inside: avoid; }
+.box-principle .lbl { font-family: Arial, sans-serif; font-size: 7pt; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 6px; font-weight: bold; }
+.box-principle p { text-indent: 0; }
+
+.box-note { background: var(--cb2-bg); border-left: 3px solid var(--cb2-border); padding: 10px 12px; margin: 12px 0; border-radius: 2px; break-inside: avoid; }
+.box-note .lbl { font-family: Arial, sans-serif; font-size: 7pt; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: var(--cb2-border); margin-bottom: 6px; }
+.box-note p { text-indent: 0; }
+
+.box-author { background: var(--cb-bg); border-left: 3px solid var(--cb-border); padding: 10px 12px; margin: 12px 0; border-radius: 2px; break-inside: avoid; }
+.box-author .lbl { font-family: Arial, sans-serif; font-size: 7pt; font-weight: bold; letter-spacing: 1px; text-transform: uppercase; color: var(--cb-border); margin-bottom: 6px; }
+
+table, .nav-table, .terms-table, .matrix-table, .diag-table, .zone-table { break-inside: avoid; }
+.nav-table, .terms-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 8.5pt; }
+.nav-table th { background: var(--ink); color: var(--gold-light); font-family: Arial, sans-serif; font-size: 7pt; letter-spacing: 1px; text-transform: uppercase; padding: 5px 7px; text-align: left; border: 1px solid #3a3a3a; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.nav-table td, .terms-table td { padding: 5px 7px; border: 1px solid var(--border); vertical-align: top; }
+.nav-table tr:nth-child(even) td, .terms-table tr:nth-child(even) td { background: var(--bq-bg); }
+.nav-table .nav-num { font-family: Arial, sans-serif; font-weight: bold; color: var(--gold); }
+.terms-table td:first-child { font-weight: bold; white-space: nowrap; color: var(--ink); width: 28%; }
+
+.chapter-divider {
+    background: var(--ink); color: #f0ebe0; text-align: center;
+    padding: 28px 18px 24px; margin: 30px -22mm 0 -22mm;
+    padding-left: calc(22mm + var(--heading-inset));
+    padding-right: calc(22mm + var(--heading-inset));
+    border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+    break-before: page; break-inside: avoid;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.chapter-divider .cd-label { font-family: Arial, sans-serif; font-size: 7pt; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 10px; }
+.chapter-divider .cd-title { font-size: 15pt; font-weight: normal; line-height: 1.3; margin-bottom: 8px; padding: 0 var(--heading-inset); }
+.chapter-divider .cd-sub { font-size: 8.5pt; color: #b0a090; font-style: italic; padding: 0 var(--heading-inset); }
+
+.reader-note { background: var(--ink); color: #f0ebe0; text-align: center; padding: 24px 26px 20px; margin: 0 0 24px; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.reader-note .rn-label { font-family: Arial, sans-serif; font-size: 7pt; letter-spacing: 3px; text-transform: uppercase; color: var(--gold-light); margin-bottom: 12px; }
+.reader-note p { color: #e8e0d0; font-size: 9.5pt; line-height: 1.7; margin-bottom: 0.6em; text-indent: 0; break-inside: auto; orphans: 2; widows: 2; }
+.reader-note p:last-child { margin-bottom: 0; color: var(--gold-light); font-style: italic; }
+
+.echo-block { background: var(--bq-bg); border: 1px solid var(--border); border-left: 3px solid var(--gold-light); padding: 10px 12px; margin: 0 0 20px; border-radius: 2px; break-inside: avoid; }
+.echo-block .lbl { font-family: Arial, sans-serif; font-size: 7pt; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: bold; margin-bottom: 6px; }
+
+.conclusion-block { background: var(--ink); color: #e8e0d0; padding: 22px 24px; margin: 26px 0; border-top: 2px solid var(--gold); border-bottom: 2px solid var(--gold); break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.conclusion-block h2 { color: var(--gold-light); font-size: 9pt; font-family: Arial, sans-serif; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; font-weight: normal; padding: 0 var(--heading-inset); }
+.conclusion-block p { color: #d8d0c0; line-height: 1.7; margin-bottom: 0.8em; font-size: 9.5pt; text-indent: 0; break-inside: auto; orphans: 2; widows: 2; }
+.conclusion-block p:last-child { margin-bottom: 0; color: #b0a090; font-style: italic; }
+.conclusion-block .gold-accent { color: var(--gold-light); }
+
+.afterword { background: var(--bq-bg); border: 1px solid var(--border); padding: 16px 18px; margin: 20px 0; border-radius: 2px; break-inside: avoid; }
+.afterword .lbl { font-family: Arial, sans-serif; font-size: 7pt; text-transform: uppercase; letter-spacing: 2px; color: var(--gold); font-weight: bold; margin-bottom: 10px; }
+.afterword p { color: #3a3a3a; margin-bottom: 0.7em; }
+
+.practice-box { border: 1px solid var(--border); border-left: 4px solid var(--gold); padding: 14px 18px; margin: 16px 0; background: var(--surface); border-radius: 2px; break-inside: avoid; }
+.practice-box .practice-label { font-family: Arial, sans-serif; font-size: 7pt; font-weight: bold; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+.practice-box ol { padding-left: 20px; }
+.practice-box ol li { margin-bottom: .5em; }
+
+.stage-item { border: 1px solid var(--border); border-left: 4px solid var(--gold); padding: 12px 16px; margin-bottom: 10px; border-radius: 2px; background: var(--surface); break-inside: avoid; }
+.stage-item .s-num { font-family: Arial, sans-serif; font-size: 7pt; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 3px; }
+.stage-item .s-title { font-weight: bold; margin-bottom: 6px; }
+
+.model-item { border-left: 4px solid var(--gold); padding: 10px 14px; margin-bottom: 10px; background: var(--bq-bg); border-radius: 0 3px 3px 0; break-inside: avoid; }
+.model-item .m-label { font-family: Arial, sans-serif; font-size: 7pt; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.model-item .m-q { font-size: 9pt; color: var(--muted); font-style: italic; margin-bottom: 3px; }
+
+</style>
+</head>
+<body>
+
+
+<!-- PART II INTRODUCTION -->
+<div class="part-intro">
+  <div class="pi-label">Книга 4 · Том 1 · Часть II</div>
+  <h2>Путь исцеления: Священные Союзы</h2>
+  <p>Часть I этой книги была картой страдания. Семь глав описали анатомию отделённости изнутри — от библейских корней до онтологических структур Нефеш, Руаха и Нешамы — и завершились мета-методом Тшувы Шлема: операционным ядром возвращения к Источнику.</p>
+  <p>Часть II — карта исцеления. Вопрос меняется: не «откуда берётся боль» — но «как происходит исцеление». Не «что разрушено» — но «как восстанавливается целостность». Не анатомия отделённости — но путь к Священным Союзам: с собой, с другим человеком, с Богом.</p>
+  <p>Переход из Части I в Часть II — это смена вертикального уровня. Диагностика завершена. Теперь начинается живая работа. Глава 8 даёт ответ через практику. Для тех, кто желает продолжить путь в созерцательном измерении, — Глава 13 предлагает расширенный опыт: пространство тихой встречи с Нешамой, куда эти ежедневные практики открывают дорогу.</p>
+  <p><em>Читатель, прошедший все семь глав Части I, приходит сюда изменённым: с вопросом, который нельзя не задать — как это всё работает в реальной жизни? Как теория становится опытом тела? Как мета-метод превращается в ежедневный ритуал, а не в красивую идею?</em></p>
+</div>
+
+<div class="title-page">
+  <div class="tp-school">Школа Духовной Психологии · Серия «Радикальное Исцеление Души»</div>
+  <div class="tp-authors">Марк Алергант · Оксана Кошкина</div>
+  <div class="tp-series">Книга 4 · Радикальное исцеление Души · Том 1</div>
+  <div class="tp-booksub">Эго: Трагедия и Иллюзия Отделённости · Часть II</div>
+  <div class="tp-chapnum">Глава Восьмая</div>
+  <div class="tp-title">Базовые практики мета-метода духовной психологии</div>
+  <div class="tp-sub">Семь ступеней восхождения: от заземления до встречи с Праведниками</div>
+  <div class="tp-year">2026 · Редакция Прохода 6</div>
+</div>
+
+<main>
+
+<div class="epigraph-block">
+  <div class="epigraph">
+    <div class="eq">«Ашрей йошев бейтеха — Блаженны живущие в доме Твоём: они непрестанно восхваляют Тебя»</div>
+    <div class="esrc">— Псалом 84:5 (ивр. литургия «Ашрей» — семикратное восхождение к Богу)</div>
+  </div>
+  <div class="epigraph">
+    <div class="eq">«Обратитесь к Богу вашему — Учителю, Который наполняет вашу радость до краёв»</div>
+    <div class="esrc">— [Авт. прочтение] — Курс Чудес о практике как «диалоге с Учителем» (W-pI.361)</div>
+  </div>
+  <div class="epigraph">
+    <div class="eq">«Созидай вертикаль свою каждый день — от земли до Неба, от Неба до земли. Это и есть путь Живого»</div>
+    <div class="esrc">— Марк Алергант · Оксана Кошкина</div>
+  </div>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<span class="sec-label">Введение к главе</span>
+<h2 class="sec">АРХИТЕКТУРА СЕМИ СТУПЕНЕЙ</h2>
+
+<p>Если Глава Седьмая изложила теоретическую онтологию вертикального человека — описав, что такое Нефеш, Руах и Нешама в их живом взаимодействии, — то Глава Восьмая есть её практическое зеркало. Здесь теология становится навыком, а онтология — живым опытом тела, сердца и духа. Здесь абстрактная карта превращается в реальное путешествие, которое ты совершаешь не умом, а всем своим существом.</p>
+
+<p>Перед тобой семь практик мета-метода, выстроенных как восходящая лестница. Каждая ступень имеет свою природу, свой «этаж» сознания и свою незаменимую функцию. Пропустить одну — значит построить здание без фундамента или без кровли. Пройти все семь последовательно — значит совершить полный акт духовно-психологического богослужения, который мы называем «Литургией Состояния».</p>
+
+<p>Важнейшее предупреждение: эти практики не являются последовательностью, которую нужно завершить один раз. Они — ежедневный ритуал. Как невозможно однажды умыться и оставаться чистым навсегда, так невозможно однажды заземлиться и больше не нуждаться в заземлении. Вертикальный человек — это не статус, а непрерывное движение.</p>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<div class="navigator">
+  <div class="nav-label">Навигатор по практикам</div>
+  <table class="ktable">
+    <thead>
+      <tr><th>Практика</th><th>Полный формат</th><th>Микро</th><th>Уровень</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1 · Заземление</td><td>15–20 мин</td><td>3–5 мин</td><td>Базовая, доступна с первого дня</td></tr>
+      <tr><td>2 · Сакральное Сердце</td><td>20–25 мин</td><td>5 мин</td><td>Базовая, доступна с первого дня</td></tr>
+      <tr><td>3 · Новая Земля</td><td>20–25 мин</td><td>5 мин</td><td>После освоения Практик 1–2</td></tr>
+      <tr><td>4 · Встреча с Нешамой</td><td>25–30 мин</td><td>10 мин</td><td>После освоения Практик 1–3</td></tr>
+      <tr><td>5 · Портал Времени</td><td>30–35 мин</td><td>—</td><td>Продвинутая (мин. 2 недели)</td></tr>
+      <tr><td>6 · Встреча с Моисеем</td><td>30–40 мин</td><td>—</td><td>Продвинутая</td></tr>
+      <tr><td>7 · Небесный Храм</td><td>35–45 мин</td><td>—</td><td>Продвинутая, завершение цикла</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="box-note">
+  <div class="lbl">О безопасном освоении практик</div>
+  <p>Практики 5, 6 и 7 являются продвинутыми. Авторы рекомендуют освоить Практики 1–4 в течение не менее двух недель перед переходом к ним. Если во время работы с травматическими образами возникает сильная эмоциональная реакция — прервите практику, вернитесь к заземлению (Практика 1) и обратитесь к опытному наставнику.</p>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ПРАКТИКА 1 -->
+<div class="practice-card">
+  <div class="pc-header">
+    <div>
+      <div class="pc-num">Практика 1</div>
+      <div class="pc-title">Заземление</div>
+      <div class="pc-time">⏱ Полный формат: 15–20 минут · Микро: 3–5 минут</div>
+    </div>
+  </div>
+  <div class="pc-body">
+    <div class="pc-intro">«Ты не можешь взлететь, не стоя твёрдо на земле»</div>
+    <h3 class="ssec">Почему Нефеш — это фундамент, а не препятствие</h3>
+    <p>Одна из главных ошибок начинающих в духовных практиках — желание «перепрыгнуть» тело. Нефеш, физический уровень нашего существа, воспринимается как нечто мешающее взлёту. Но мета-метод основан на противоположном понимании: без глубокого и осознанного заземления в Нефеш все духовные переживания — это красивые воздушные шары, которые уносит первым же ветром тревоги.</p>
+    <p>В библейской антропологии Нефеш (נֶפֶש) означает буквально «живое дыхание» — соединение праха земного с дыханием Божьим (Быт. 2:7). Тело — это не тюрьма духа. Тело — это Храм, в котором Дух избрал обитать. Заземление есть акт уважения к этому Храму.</p>
+    <div class="box-principle">
+      <div class="lbl">Богословский ключ</div>
+      <p>Заземление — это не «спуск вниз». Это установление проводящей вертикали. Электрический ток не течёт без заземления. Благодать не течёт через незаземлённого человека — она проходит сквозь него, не задерживаясь, не исцеляя, не насыщая.</p>
+    </div>
+    <h3 class="ssec">Текст для диктора · Полный формат</h3>
+    <div class="step"><strong>Шаг 1 — Установление телесного контакта:</strong> Сядь удобно или встань. Почувствуй всю площадь подошвы: пятку, свод, подушечки пальцев. Не просто знай об этом — почувствуй. Нервные окончания стоп, когда они приходят в полный сознательный контакт с поверхностью, посылают сигналы успокоения через блуждающий нерв прямо в лимбическую систему. Переведи внимание на основание позвоночника — Корень твоего существа.</div>
+    <div class="step"><strong>Шаг 2 — Дыхание Земли:</strong> Медленный вдох — представь, что вдыхаешь через стопы. Земная сила поднимается снизу вверх: через стопы, лодыжки, колени, бёдра, наполняет весь позвоночник. Задержи на две-три секунды. На выдохе — отпусти всё лишнее вниз, в Землю. Повтори три раза.</div>
+    <div class="step"><strong>Шаг 3 — Визуализация Корней:</strong> Из стоп начинают расти корни. Они проходят сквозь пол, уходят в почву, достигают центра Земли, где горит первородный огонь — Шхина в нижнем мире. Почувствуй, как тепло поднимается обратно, наполняя всё тело устойчивым теплом.</div>
+    <div class="step"><strong>Шаг 4 — Печать заземления:</strong> Ощути всё своё тело как единую вертикальную ось. Произнеси: «Я здесь. Я в этом теле. Я в безопасности. Земля держит меня». Три раза осознанно топни стопами по полу — это якорь для нервной системы.</div>
+    <p><strong>Микро-формат (3 мин):</strong> Почувствовать стопы → три дыхания «через стопы» → «Я здесь. Земля держит меня». Через три минуты нервная система перестраивается с режима «угроза» в режим «безопасность».</p>
+  </div>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ПРАКТИКА 2 -->
+<div class="practice-card">
+  <div class="pc-header">
+    <div>
+      <div class="pc-num">Практика 2</div>
+      <div class="pc-title">Вхождение в Сакральное Сердце</div>
+      <div class="pc-time">⏱ Полный формат: 20–25 минут · Микро: 5 минут</div>
+    </div>
+  </div>
+  <div class="pc-body">
+    <div class="pc-intro">«Там, где Небо встречает Землю в тебе»</div>
+    <p>В мета-методе Сакральное Сердце (ивр. <em>Лев</em>, לֵב) — это не анатомический орган и не сентиментальный образ. Это онтологическая точка: центр, в котором встречаются три уровня нашего существа. Нефеш поднимается снизу со своей жизненной силой и телесной мудростью. Нешама нисходит сверху с Божественным светом и смыслом. Руах стоит посередине как живой Мост. Сакральное Сердце — это Мост между Небом и Землёй внутри нас.</p>
+    <div class="step"><strong>Шаг 1 — Подготовительное заземление:</strong> Выполни Практику 1 в сокращённом формате (три минуты). Без этого шага вход в Сакральное Сердце будет поверхностным — как попытка войти в храм, не сняв уличную обувь.</div>
+    <div class="step"><strong>Шаг 2 — Прикосновение к Сердцу:</strong> Положи обе ладони на центр груди — мягко, с нежностью. Почувствуй биение сердца под ладонями. Это биение звучало до твоего первого осознанного воспоминания. Оно звучало в часы твоей радости и в ночи твоего горя — неостановимо, верно, без упрёков. Поблагодари его.</div>
+    <div class="step"><strong>Шаг 3 — Зажжение Меноры:</strong> Визуализируй в центре груди золотой Семисвечник — Менору. На вдохе луч Света нисходит с Небес через макушку и зажигает центральный светильник. На выдохе огонь расплёскивается по всем семи светильникам. Ты — не источник огня. Ты — его сосуд.</div>
+    <div class="step"><strong>Шаг 4 — Пространство Тишины — Хинени (הִנֵּנִי):</strong> Пребывай в тишине три-пять минут. Это то слово, которым Авраам отвечал Богу (Быт. 22:1): «Вот я здесь, весь, полностью». Задай Сердцу вопрос: «Что ты хочешь сказать мне сегодня?»</div>
+    <p><strong>Микро-формат (60 сек):</strong> Положи правую руку на сердце → глубокий вдох → представь, как огонь Меноры разгорается в груди. Одного этого жеста достаточно, чтобы Мудрый Раджа занял Трон вместо Обезьяны.</p>
+  </div>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ПРАКТИКА 3 -->
+<div class="practice-card">
+  <div class="pc-header">
+    <div>
+      <div class="pc-num">Практика 3</div>
+      <div class="pc-title">Новая Земля</div>
+      <div class="pc-time">⏱ Полный формат: 20–25 минут · Микро: 5 минут</div>
+    </div>
+  </div>
+  <div class="pc-body">
+    <div class="pc-intro">«Пространство, где Небо уже спустилось на Землю»</div>
+    <p>«И увидел я новое небо и новую землю» (Откр. 21:1). Иоанн Богослов описывает не далёкое космическое будущее. Он описывает состояние сознания — доступное здесь и сейчас тому, кто прошёл через внутреннее преображение. Новая Земля — это не другое место в пространстве. Это другое восприятие того же места: мир, увиденный глазами Нешамы, а не глазами испуганного Нефеш.</p>
+    <div class="box-principle">
+      <div class="lbl">Принцип мета-метода: Два кристалла — якоря присутствия</div>
+      <p><strong>Первый кристалл</strong> — в центре груди, в Сакральном Сердце: прозрачный, розово-золотой, якорь сердечного ведения (Нешама↓, нисходящий свет любви). <strong>Второй кристалл</strong> — в центре лба, в точке духовного зрения: голубовато-белый, якорь ясного различения (Нешама↑, восходящий свет мудрости). Пока оба кристалла светятся, ты находишься в состоянии расширенного восприятия.</p>
+    </div>
+    <div class="step"><strong>Шаг 1 — Создание пространства:</strong> Находясь в Сакральном Сердце, произнеси: «Я открываю дверь в Новую Землю». Перед тобой — световой портал тёплого золотисто-зелёного света. Ты шагаешь сквозь него без усилия — как шагаешь из комнаты в сад.</div>
+    <div class="step"><strong>Шаг 2 — Пейзаж Новой Земли:</strong> Позволь образу прийти самостоятельно. Каждый вдох здесь несёт Присутствие. Поверхность Новой Земли несёт тебя с той же надёжностью, с которой Земля несёт всё живое.</div>
+    <div class="step"><strong>Шаги 3–5 — Кристаллы, Место Силы, Намерение сессии:</strong> В пространстве Новой Земли замечаешь два кристалла (в сердце и во лбу). Найди Место Силы — твой внутренний алтарь. Произнеси намерение: «Я здесь с чистым сердцем. Я открыт к тому, что приготовлено для меня».</div>
+  </div>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ПРАКТИКА 4 — КРИТИЧЕСКОЕ ИСПРАВЛЕНИЕ ПРОХОДА 6 -->
+<div class="practice-card">
+  <div class="pc-header">
+    <div>
+      <div class="pc-num">Практика 4</div>
+      <div class="pc-title">Встреча с Нешамой</div>
+      <div class="pc-time">⏱ Полный формат: 25–30 минут · Микро: 10 минут</div>
+    </div>
+  </div>
+  <div class="pc-body">
+    <div class="pc-intro">«Нешама — диалог двух частей одной Истины»</div>
+    <p>Есть встреча, которой ждёт каждая душа. Встреча с той частью себя, которая никогда не болела, никогда не предавала, никогда не забывала, кто ты есть. Это встреча с твоей Нешамой. В богословии трёх традиций есть одно общее утверждение: в каждом человеке живёт часть, которая никогда не отделялась от Бога. В иудейском мистицизме это Нешама — «дыхание Самого Бога» (Быт. 2:7). В христианской традиции это «внутренний человек», созданный по образу Божьему. В суфийской традиции это Рух — Дух, вложенный Богом в Адама и с тех пор не погасший.</p>
+    <div class="box-note">
+      <div class="lbl">Принципиальное различение</div>
+      <p>Встреча с Нешамой — это не общение с духами, не ченнелинг, не внешний оккультный источник. Это встреча с наивысшей частью твоей собственной природы, которая никогда не была разлучена с Творцом. Вся мудрость, которую ты получаешь на этой встрече, уже живёт в тебе. Это одно из принципиальных богословских разграничений всего мета-метода: мы работаем исключительно с тем, что создано в нас Самим Творцом.</p>
+    </div>
+    <div class="step"><strong>Шаг 1 — Вход через Новую Землю:</strong> Ты у своего Места Силы. Оба кристалла светятся. В пространстве что-то начинает меняться — тепло, ярче, насыщеннее. Медленно приближается Фигура. Ещё до того, как ты различаешь черты — ты чувствуешь: это ты. Самая лучшая, самая мудрая, самая любящая часть тебя.</div>
+
+    <!-- ★ ИСПРАВЛЕНО В ПРОХОДЕ 6: «Высшее Я» → «Нешама» — устранение терминологического противоречия серии -->
+    <div class="step"><strong>Шаг 2 — Первый контакт:</strong> Встреть её взгляд — момент Хинени. Не прячься. Нешама — наивысшая часть тебя, никогда не разлучавшаяся с Богом, — видит тебя насквозь: каждое падение, каждый страх — и любит именно то, что видит.</div>
+
+    <div class="step"><strong>Шаг 3 — Диалог:</strong> Говори всё, что есть — без редактуры. «Я так давно искал тебя». «Вот моя боль — видишь ли ты это?» После каждого обращения — молчи 30–60 секунд. Ответы приходят как волна тепла, как внезапное знание, как тихая слеза.</div>
+    <div class="step"><strong>Шаг 4 — Запечатление встречи:</strong> «Что Ты хочешь, чтобы я унёс из этой встречи навсегда?» Нешама кладёт руку на твою грудь. «Я принимаю Твой свет. Отныне мы — одно сердце».</div>
+  </div>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ПРАКТИКА 5 -->
+<div class="practice-card">
+  <div class="pc-header">
+    <div>
+      <div class="pc-num">Практика 5 · Продвинутая</div>
+      <div class="pc-title">Портал Времени — Зал Хроник</div>
+      <div class="pc-time">⏱ Полный формат: 30–35 минут · Только с опытом Практик 1–4 (не менее двух недель)</div>
+    </div>
+  </div>
+  <div class="pc-body">
+    <div class="pc-intro">«Зал Хроник — переписывание прошлого из будущего»</div>
+    <p>«Всё, что было, то и будет» (Еккл. 1:9). Это не пессимизм Екклесиаста, а указание на природу времени в духовном измерении: не линейная река, уносящая прошлое в небытие, а живое пространство, в котором прошлое, настоящее и будущее сосуществуют одновременно. Мы не можем изменить внешние факты прошлого. Но мы можем изменить их значение, их «информационный отпечаток» в нашем поле. Травма живёт не в событии — она живёт в той интерпретации события, которую принял испуганный ребёнок в момент наибольшей уязвимости.</p>
+    <p>В каббалистической традиции это место называется «Зал Хроник» — пространство, где хранится полная запись жизни каждой души: не только того, что произошло, но и того, почему это произошло, и что это означает в масштабах всего пути.</p>
+    <div class="step"><strong>Шаги 1–2 — Вход и Зал:</strong> Из Новой Земли — мерцающий вход из белого камня. Внутри: золотистые нити света, каждая — сценарий из жизни твоей души. В центре — Хранитель (персонифицированный аспект Нешамы), который видит всю картину.</div>
+    <div class="step"><strong>Шаг 3 — Работа с записью:</strong> Хранитель указывает на нить, которая просит внимания сегодня. Ты видишь сцену из прошлого — не из глаз испуганного участника, а из позиции Свидетеля. Вопрос: «Какой была истинная духовная цель этого события?»</div>
+    <div class="step"><strong>Шаг 4 — Золотое Перо:</strong> Перо пишет не в факты — в смыслы. Где была надпись «Я недостоин любви» — напиши «Я любим от рождения и до конца». Где «Меня предали — значит, я слаб» — напиши «Этот опыт научил меня выбирать тех, кто достоин моего сердца». Это духовная алхимия — трансформация свинца страданий в золото мудрости.</div>
+    <div class="step"><strong>Шаг 5 — Печать Шалома:</strong> Хранитель ставит печать: «Это исцелено. Это завершено. Это свободно».</div>
+  </div>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ПРАКТИКА 6 -->
+<div class="practice-card">
+  <div class="pc-header">
+    <div>
+      <div class="pc-num">Практика 6 · Продвинутая</div>
+      <div class="pc-title">Встреча с Великим Праведником: Моисей — Принятие Силы</div>
+      <div class="pc-time">⏱ Полный формат: 30–40 минут · Сильные трансформации возможны с первого раза</div>
+    </div>
+  </div>
+  <div class="pc-body">
+    <div class="pc-intro">«Архетип Освободителя: сила, которая раздвигает моря»</div>
+    <p>Моисей — живой архетип Освобождения. Карл Юнг писал, что архетипы — это «паттерны энергии», закреплённые в коллективном бессознательном многотысячелетней историей. Встреча с Моисеем в медитации означает: мы вызываем в себе этот архетип, этот потенциал, эту частоту. Мы встречаемся с тем, что уже есть в нас — только ещё не активировано.</p>
+    <p>В каждом из нас живёт «внутренний Египет» — система программ, которая держит нас в плену. И в каждом из нас есть «внутренний Моисей» — та часть, которая способна сказать Фараону: «Отпусти!»</p>
+    <div class="step"><strong>Шаги 1–2 — Пустыня Мадиам и Видение Пророка:</strong> Пейзаж Новой Земли меняется на пустыню — огромную, раскалённую, очищающую. «Серебро очищается в горниле, золото — в огне, а сердца человеческие — Господом» (Притч. 17:3). У скалы — Моисей. Его тихая Сила — как гравитация. Его взгляд видит твоего «внутреннего раба» и твоего «внутреннего Моисея» — и узнаёт их обоих.</div>
+    <div class="step"><strong>Шаг 3 — Исповедь Фараона:</strong> Расскажи Моисею о своём «Египте» — конкретно. Назови своего Фараона по имени: «Я в рабстве у тревоги». «Я в плену у одиночества». «Я в рабстве у привычки к боли».</div>
+    <div class="step"><strong>Шаг 4 — Неопалимая Купина:</strong> Куст вспыхивает — горит, не сгорая. Из огня: «Я Есмь Тот, Кто Я Есмь» — Эхье Ашер Эхье. Эта вибрация чистой Бытийности, в которой нет «я не могу».</div>
+    <div class="step"><strong>Шаги 5–6 — Посох и Личный Исход:</strong> Моисей протягивает тебе Посох. Представь свою главную трудность как Красное море. Подними Посох. Произнеси: «Я Есмь». Море начинает расходиться. Сделай первый шаг — именно первый, не весь путь сразу.</div>
+    <div class="box-principle">
+      <div class="lbl">Интеграция: семь дней с Посохом</div>
+      <p>В течение следующих семи дней каждое утро вспоминай Посох. Когда встречаешь препятствие — мысленно подними его и произнеси: «Я Есмь». Замечай, как меняется твой внутренний ответ на трудности: с «угроза → паника → паралич» на «угроза → ресурс → действие».</p>
+    </div>
+  </div>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ПРАКТИКА 7 -->
+<div class="practice-card">
+  <div class="pc-header">
+    <div>
+      <div class="pc-num">Практика 7 · Продвинутая</div>
+      <div class="pc-title">Небесный Храм и Молитва Ангелов — Финальная интеграция</div>
+      <div class="pc-time">⏱ Полный формат: 35–45 минут · Микро не предусмотрен · Завершение полного цикла</div>
+    </div>
+  </div>
+  <div class="pc-body">
+    <div class="pc-intro">«Финальная интеграция: принести Небо на Землю»</div>
+    <p>Есть место, куда стремится каждая душа. Место, откуда она пришла и куда возвращается — не в смерти, а в молитве, в медитации, в моменты предельного открытия. Место, где нет расстояния между тобой и Источником. Это Небесный Храм. Послание к Евреям (9:24) говорит о Небесном Святилище, образом которого является земной Храм Иерусалима.</p>
+    <p>В мета-методе Небесный Храм — это уровень Кетер в каббалистическом Древе Жизни, уровень Нешамы в антропологии Торы, уровень «Святая Святых» внутреннего Храма. Здесь совершается непрекращающееся богослужение: «Святый, Святый, Святый Господь Саваоф!» (Ис. 6:3). Практика Небесного Храма — самая высокая из всего, что предлагает мета-метод. Она предназначена для тех, кто освоил Практики 1–4 на протяжении не менее двух недель и прошёл хотя бы один полный цикл Практик 5 и 6: только на этом фундаменте восхождение в Небесный Храм становится подлинным, а не иллюзорным переживанием. Она не добавляет что-то новое — она интегрирует всё, что было сделано на предыдущих шести ступенях. Это не цель — это печать: завершение цикла Литургии Состояния.</p>
+    <p>Детальный текст для диктора этой практики доступен в аудиосопровождении к Книге 4, подготовленном Школой Духовной Психологии.</p>
+  </div>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<span class="sec-label">Интеграция практик</span>
+<h2 class="sec">КАК ИСПОЛЬЗОВАТЬ СЕМЬ ПРАКТИК: ЛИТУРГИЯ СОСТОЯНИЯ</h2>
+
+<p>Семь практик этой главы могут использоваться двумя способами. <strong>Полная Литургия</strong> — все семь практик последовательно в одной сессии (2–3 часа), для глубоких еженедельных или ежемесячных практикумов. <strong>Краткая Литургия</strong> — для ежедневного использования — состоит из трёх-четырёх практик. Рекомендуемое ядро: Практика 1 (Заземление) + Практика 2 (Сакральное Сердце) + одна из Практик 4, 6 или 7 по выбору и потребности дня.</p>
+
+<p>Самое важное правило: не практики по расписанию, а образ жизни. Когда Практика 1 совершается уже при первом утреннем шаге, а Практика 2 — прежде первого разговора — мета-метод стал твоей второй природой.</p>
+
+<div class="blessing">
+  <h3>Благословение пути</h3>
+  <p>Дорогой читатель, дорогой путник. Если эта глава нашла в тебе отклик — значит, ты уже стоишь на пороге. Эти семь практик дистиллированы из тысяч часов живой работы: работы с собой и с теми, кто приходил в поиске исцеления.</p>
+  <p>Заземлись. Войди в Сердце. Ступи на Новую Землю. Встреть свою Нешаму. Пройди сквозь Портал Времени. Встань рядом с Моисеем. Взойди в Небесный Храм. А потом — возвращайся. Приноси то, что нашёл, обратно в мир. Стань Мостом.</p>
+  <p>Это и есть призвание Вертикального Человека. Это и есть путь мета-метода духовной психологии.</p>
+  <p>«Иди, и Я буду с тобою» (Исход 3:12).</p>
+  <p><em>Семь практик дают инструмент. Следующий шаг — понять, что именно скрывает от нас подлинную реальность и почему привычный мир воспринимается как единственно возможный. Этому посвящена Глава 9: Мир как иллюзия.</em></p>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<div class="chap-footer">
+Школа Духовной Психологии · Книга 4 · Радикальное исцеление Души · Том 1<br>
+· Часть II · Глава 8 · Редакция Прохода 6 · Март 2026<br>
+Авторы: Марк Алергант · Оксана Кошкина<br>
+© 2026 Школа Духовной Психологии. Все права защищены.
+</div>
+
+</main>
+
+</body>
+</html>

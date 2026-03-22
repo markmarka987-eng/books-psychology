@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Book Writer — Документация проекта</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+  <script>hljs.highlightAll();</script>
+  <style>
+    :root {
+      --accent: #7c5cfc;
+      --accent2: #00c2a8;
+      --bg: #0f1117;
+      --bg2: #181c27;
+      --bg3: #1e2435;
+      --text: #e2e8f0;
+      --text2: #94a3b8;
+      --border: #2d3748;
+      --code-bg: #161b27;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* LAYOUT */
+    .layout { display: flex; min-height: 100vh; }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 260px;
+      min-width: 260px;
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      padding: 2rem 1.5rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .sidebar-logo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.3rem;
+    }
+    .sidebar-sub { font-size: 0.78rem; color: var(--text2); margin-bottom: 2rem; }
+    .sidebar-section { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text2); margin: 1.5rem 0 0.5rem; }
+    .sidebar a {
+      display: block;
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: all 0.15s;
+    }
+    .sidebar a:hover { background: var(--bg3); color: var(--text); }
+    .sidebar a.active { background: rgba(124,92,252,0.15); color: var(--accent); }
+
+    /* MAIN */
+    .main { flex: 1; padding: 3rem 3.5rem; max-width: 900px; }
+
+    h1 { font-size: 2.2rem; font-weight: 800; margin-bottom: 0.5rem; }
+    h1 span { color: var(--accent); }
+    .hero-sub { color: var(--text2); font-size: 1.1rem; margin-bottom: 3rem; }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin: 3rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: 2rem;
+    }
+    h2 .icon { margin-right: 0.5rem; }
+    h3 { font-size: 1.1rem; font-weight: 600; margin: 1.5rem 0 0.6rem; color: var(--accent2); }
+    p { margin-bottom: 1rem; color: var(--text); }
+
+    /* PIPELINE */
+    .pipeline {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+    }
+    .pipe-step {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.8rem 1.2rem;
+      text-align: center;
+      min-width: 130px;
+    }
+    .pipe-step .emoji { font-size: 1.5rem; display: block; margin-bottom: 0.3rem; }
+    .pipe-step .label { font-size: 0.8rem; font-weight: 600; color: var(--text); }
+    .pipe-step .sub { font-size: 0.7rem; color: var(--text2); margin-top: 0.2rem; }
+    .pipe-arrow { color: var(--accent); font-size: 1.5rem; padding: 0 0.2rem; }
+
+    /* FOLDER TREE */
+    .tree {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem 2rem;
+      font-family: 'Cascadia Code', 'JetBrains Mono', 'Fira Code', monospace;
+      font-size: 0.85rem;
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+    .tree .folder { color: #7dd3fc; }
+    .tree .file { color: var(--text2); }
+    .tree .comment { color: #4b5563; font-style: italic; }
+    .tree .highlight { color: var(--accent2); font-weight: 600; }
+
+    /* CARDS */
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.5rem 0; }
+    .card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem 1.5rem;
+    }
+    .card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; color: var(--accent2); }
+    .card p { font-size: 0.85rem; color: var(--text2); margin: 0; }
+
+    /* CODE */
+    .code-block {
+      margin: 1.2rem 0;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .code-header {
+      background: var(--bg3);
+      padding: 0.5rem 1rem;
+      font-size: 0.78rem;
+      color: var(--text2);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .code-header .dot { width: 10px; height: 10px; border-radius: 50%; }
+    .dot-r { background: #ff5f56; }
+    .dot-y { background: #ffbd2e; }
+    .dot-g { background: #27c93f; }
+    .code-block pre { margin: 0 !important; border-radius: 0 !important; border: none !important; }
+    .code-block pre code { font-size: 0.82rem !important; }
+
+    /* INLINE CODE */
+    code.inline {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.1em 0.4em;
+      font-size: 0.85em;
+      font-family: 'Cascadia Code', monospace;
+      color: var(--accent2);
+    }
+
+    /* BADGES */
+    .badge {
+      display: inline-block;
+      padding: 0.15em 0.6em;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      margin-left: 0.4rem;
+    }
+    .badge-purple { background: rgba(124,92,252,0.2); color: var(--accent); border: 1px solid rgba(124,92,252,0.3); }
+    .badge-teal { background: rgba(0,194,168,0.15); color: var(--accent2); border: 1px solid rgba(0,194,168,0.25); }
+
+    /* CMD BLOCK */
+    .cmd {
+      background: #0d1117;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 0.8rem 1.2rem;
+      font-family: 'Cascadia Code', monospace;
+      font-size: 0.85rem;
+      margin: 0.8rem 0;
+      color: #a5d6ff;
+    }
+    .cmd .prompt { color: #4b5563; user-select: none; }
+    .cmd .flag { color: #ffd700; }
+    .cmd .comment { color: #4b5563; }
+
+    /* SECTION NAV */
+    .back-top {
+      display: inline-block;
+      margin-top: 3rem;
+      color: var(--text2);
+      font-size: 0.82rem;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 6px;
+    }
+    .back-top:hover { color: var(--accent); border-color: var(--accent); }
+
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text2);
+      text-align: center;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+
+    @media (max-width: 768px) {
+      .sidebar { display: none; }
+      .main { padding: 2rem 1.5rem; }
+      .cards { grid-template-columns: 1fr; }
+      .pipeline { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">📚 Claude Book Writer</div>
+    <div class="sidebar-sub">Рабочее пространство со-авторства</div>
+
+    <div class="sidebar-section">Обзор</div>
+    <a href="#about">О проекте</a>
+    <a href="#pipeline">Пайплайн обработки</a>
+    <a href="#structure">Структура папок</a>
+
+    <div class="sidebar-section">Скрипты</div>
+    <a href="#script-inbox">process-inbox.py</a>
+    <a href="#script-ingest">ingest-sources.py</a>
+    <a href="#script-search">search-sources.py</a>
+
+    <div class="sidebar-section">Использование</div>
+    <a href="#howto-add">Добавить книгу</a>
+    <a href="#howto-search">Поиск по источникам</a>
+    <a href="#howto-index">Индексация</a>
+    <a href="#howto-deps">Зависимости</a>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <h1 id="top"><span>Claude Book Writer</span></h1>
+    <p class="hero-sub">
+      Рабочее пространство для со-авторства книг по психологии с Claude AI.<br>
+      Автоматическая обработка источников, семантический поиск, векторная индексация.
+    </p>
+
+    <!-- ABOUT -->
+    <h2 id="about"><span class="icon">📖</span>О проекте</h2>
+    <p>
+      Проект объединяет библиотеку психологических книг и инструменты для их обработки
+      в единое рабочее пространство, совместимое с <strong>Obsidian</strong> и <strong>Claude AI</strong>.
+      Книги-источники автоматически конвертируются в Markdown, разбиваются на главы
+      и индексируются в векторную базу данных для семантического поиска.
+    </p>
+
+    <div class="cards">
+      <div class="card">
+        <h4>📥 Автоматический инgest</h4>
+        <p>PDF, DOCX, EPUB, HTML → Markdown. Умное разбиение на главы по заголовкам.</p>
+      </div>
+      <div class="card">
+        <h4>🔍 Семантический поиск</h4>
+        <p>Локальная модель Qwen3-Embedding-0.6B. Поиск по смыслу, не по словам.</p>
+      </div>
+      <div class="card">
+        <h4>🗂 Obsidian-совместимость</h4>
+        <p>Весь контент в Markdown. Открывается как Obsidian vault из коробки.</p>
+      </div>
+      <div class="card">
+        <h4>🤖 Со-авторство с AI</h4>
+        <p>Claude работает с контекстом книг напрямую через найденные фрагменты.</p>
+      </div>
+    </div>
+
+    <!-- PIPELINE -->
+    <h2 id="pipeline"><span class="icon">⚙️</span>Пайплайн обработки</h2>
+    <p>От исходного файла до готового векторного индекса — один запуск скрипта:</p>
+
+    <div class="pipeline">
+      <div class="pipe-step">
+        <span class="emoji">📁</span>
+        <div class="label">inbox/</div>
+        <div class="sub">PDF, DOCX, HTML<br>или папка с главами</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <span class="emoji">🔄</span>
+        <div class="label">Конвертация</div>
+        <div class="sub">markitdown<br>или pypdfium2</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <span class="emoji">✂️</span>
+        <div class="label">Разбиение</div>
+        <div class="sub">Главы по<br>паттернам заголовков</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <span class="emoji">💾</span>
+        <div class="label">sources/markdown/</div>
+        <div class="sub">Коллекции .md<br>по книгам</div>
+      </div>
+      <div class="pipe-arrow">→</div>
+      <div class="pipe-step">
+        <span class="emoji">🧠</span>
+        <div class="label">Векторный индекс</div>
+        <div class="sub">numpy + Qwen3<br>800-символьные чанки</div>
+      </div>
+    </div>
+
+    <p>Скрипт <code class="inline">process-inbox.py</code> автоматически запускает все этапы включая индексацию.
+    Поддерживаются как одиночные файлы, так и <strong>папки с отдельными HTML-главами</strong>.</p>
+
+    <!-- STRUCTURE -->
+    <h2 id="structure"><span class="icon">🗂</span>Структура проекта</h2>
+
+    <div class="tree">
+<span class="folder">project/</span>
+├── <span class="highlight">CLAUDE.md</span>               <span class="comment"># Инструкции для Claude AI</span>
+├── <span class="folder">inbox/</span>                   <span class="comment"># Сюда кладём новые книги</span>
+│   ├── book.pdf             <span class="comment"># одиночный файл</span>
+│   └── <span class="folder">BOOK 4 TOM 1/</span>        <span class="comment"># или папка с HTML-главами</span>
+│       ├── Глава 1.html
+│       └── Глава 2.html
+│
+├── <span class="folder">scripts/</span>
+│   ├── <span class="highlight">process-inbox.py</span>    <span class="comment"># ★ Главный пайплайн</span>
+│   ├── <span class="highlight">ingest-sources.py</span>   <span class="comment"># Векторная индексация</span>
+│   └── <span class="highlight">search-sources.py</span>   <span class="comment"># Семантический поиск</span>
+│
+├── <span class="folder">book/</span>                    <span class="comment"># Текст пишемой книги</span>
+│   ├── outline.md
+│   └── <span class="folder">chapters/</span>
+│       ├── 01-intro.md
+│       └── 02-chapter.md
+│
+├── <span class="folder">sources/</span>
+│   ├── <span class="folder">originals/</span>           <span class="comment"># Оригиналы (PDF, DOCX...)</span>
+│   └── <span class="folder">markdown/</span>            <span class="comment"># Конвертированные главы</span>
+│       ├── <span class="folder">book-4-tom-1/</span>
+│       │   ├── 00-vvedenie-glava-1.md
+│       │   └── 01-glava-2.md
+│       ├── <span class="folder">book-4-tom-2/</span>
+│       └── file.md          <span class="comment"># → коллекция "general"</span>
+│
+└── <span class="folder">.vectorindex/</span>           <span class="comment"># Numpy-эмбеддинги (gitignored)</span>
+    ├── <span class="folder">book-4-tom-1/</span>
+    │   ├── embeddings.npy
+    │   └── metadata.json
+    └── _file_hashes.json
+    </div>
+
+    <h3>Коллекции</h3>
+    <p>
+      Каждая подпапка <code class="inline">sources/markdown/</code> — отдельная <strong>коллекция</strong>.
+      Файлы в корне этой папки попадают в коллекцию <code class="inline">general</code>.
+      При поиске можно искать по всем коллекциям или указать конкретную через <code class="inline">--collection</code>.
+    </p>
+
+    <!-- SCRIPT: process-inbox -->
+    <h2 id="script-inbox"><span class="icon">📥</span>process-inbox.py <span class="badge badge-purple">Главный</span></h2>
+    <p>
+      Полный пайплайн обработки: находит книги в <code class="inline">inbox/</code>,
+      конвертирует в Markdown, разбивает на главы, сохраняет и запускает индексацию.
+      Поддерживает как одиночные файлы (PDF/DOCX/EPUB/HTML), так и <strong>папки с файлами-главами</strong>.
+    </p>
+
+    <h3>Запуск</h3>
+    <div class="cmd">
+      <span class="prompt">$ </span>python scripts/process-inbox.py<br>
+      <span class="prompt">$ </span>python scripts/process-inbox.py <span class="flag">--dry</span>      <span class="comment"># показать план без действий</span><br>
+      <span class="prompt">$ </span>python scripts/process-inbox.py <span class="flag">--no-index</span>  <span class="comment"># без индексации</span><br>
+      <span class="prompt">$ </span>python scripts/process-inbox.py <span class="flag">--keep</span>      <span class="comment"># оставить оригинал в inbox</span>
+    </div>
+
+    <h3>Как работает разбиение на главы</h3>
+    <p>
+      Скрипт перебирает набор регулярных паттернов и выбирает тот, который даёт
+      наибольшее число совпадений — это и есть структурные заголовки книги:
+    </p>
+    <ul style="color:var(--text2); font-size:0.88rem; margin: 0.5rem 0 1rem 1.5rem; line-height:2;">
+      <li><code class="inline">^Глава N</code> — русскоязычные главы</li>
+      <li><code class="inline">^Chapter N</code> — англоязычные</li>
+      <li><code class="inline">^Урок N</code>, <code class="inline">^Часть N</code></li>
+      <li><code class="inline">## 1.</code> — нумерованные Markdown-заголовки</li>
+    </ul>
+    <p>Если глав не найдено — файл сохраняется целиком как <code class="inline">full-text.md</code>.</p>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        scripts/process-inbox.py
+      </div>
+<pre><code class="language-python">#!/usr/bin/env python3
+"""Пайплайн обработки новых книг: inbox -> markdown chapters -> vector index.
+
+Процесс:
+1. Сканирует inbox/ на наличие файлов (PDF, DOCX, EPUB и т.д.) и папок с главами
+2. Конвертирует в markdown (markitdown, fallback pypdfium2 для PDF)
+3. Автоматически разбивает на главы
+4. Сохраняет в sources/markdown/&lt;slug&gt;/
+5. Перемещает оригинал в sources/originals/
+6. Запускает индексацию
+"""
+
+import argparse
+import re
+import shutil
+import subprocess
+import sys
+import unicodedata
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+INBOX_DIR = PROJECT_ROOT / "inbox"
+SOURCES_DIR = PROJECT_ROOT / "sources" / "markdown"
+ORIGINALS_DIR = PROJECT_ROOT / "sources" / "originals"
+
+SUPPORTED_EXTENSIONS = {".pdf", ".docx", ".doc", ".epub", ".pptx",
+                        ".xlsx", ".xls", ".html", ".htm", ".rtf"}
+
+# Паттерны для определения начала главы
+CHAPTER_PATTERNS = [
+    re.compile(r'^#{1,2}\s+[Гг]лава\s+\d+', re.MULTILINE),
+    re.compile(r'^[Гг][Лл][Аа][Вв][Аа]\s+(\d+|[IVXLCDM]+)', re.MULTILINE),
+    re.compile(r'^#{0,2}\s*[Cc]hapter\s+\d+', re.MULTILINE),
+    re.compile(r'^#{0,2}\s*[Уу]рок\s+\d+', re.MULTILINE),
+    re.compile(r'^#{0,2}\s*[Чч]асть\s+\d+', re.MULTILINE),
+    re.compile(r'^#{1,2}\s+\d+\.', re.MULTILINE),
+]
+
+
+def make_slug(name: str) -> str:
+    """Создает slug из имени файла для папки."""
+    name = Path(name).stem
+    slug = transliterate(name)
+    slug = re.sub(r'[^a-z0-9]+', '-', slug)
+    return (slug.strip('-') or "unknown")[:60]
+
+
+def convert_file(filepath: Path) -> str | None:
+    """Конвертирует файл в markdown через markitdown (fallback: pypdfium2)."""
+    try:
+        from markitdown import MarkItDown
+        result = MarkItDown().convert(str(filepath))
+        if result.text_content and len(result.text_content.strip()) > 100:
+            return result.text_content
+    except Exception as e:
+        print(f"    markitdown error: {e}")
+
+    if filepath.suffix.lower() == ".pdf":
+        import pypdfium2 as pdfium
+        pdf = pdfium.PdfDocument(str(filepath))
+        pages = [page.get_textpage().get_text_range() for page in pdf]
+        text = "\n\n---\n\n".join(pages)
+        if len(text.strip()) > 100:
+            return text
+
+    return None
+
+
+def detect_chapters(text: str) -> list[tuple[str, str]]:
+    """Автоматическое определение глав. Возвращает [(title, content), ...]"""
+    best_matches = []
+    for pattern in CHAPTER_PATTERNS:
+        matches = list(pattern.finditer(text))
+        if len(matches) >= 2 and len(matches) > len(best_matches):
+            best_matches = matches
+
+    if not best_matches:
+        return [("full-text", text)]
+
+    chapters = []
+    for i, match in enumerate(best_matches):
+        start = match.start()
+        end = best_matches[i + 1].start() if i + 1 < len(best_matches) else len(text)
+        title = re.sub(r'^#+\s*', '', match.group(0).strip())
+        chapters.append((title, text[start:end].strip()))
+
+    preface = text[:best_matches[0].start()].strip()
+    if preface and len(preface) > 200:
+        chapters.insert(0, ("predislovie", preface))
+
+    return chapters
+
+
+def process_folder(folder: Path, dry=False, keep=False) -> bool:
+    """Папка с HTML-главами: каждый файл = отдельная глава."""
+    slug = make_slug(folder.name)
+    output_dir = SOURCES_DIR / slug
+    if output_dir.exists() and any(output_dir.iterdir()):
+        print(f"  Уже обработано. Пропускаем.")
+        return False
+
+    chapter_files = sorted(
+        f for f in folder.iterdir()
+        if f.is_file() and f.suffix.lower() in SUPPORTED_EXTENSIONS
+    )
+    if dry:
+        print(f"  [DRY] {len(chapter_files)} файлов -> {output_dir}")
+        return True
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    for i, cf in enumerate(chapter_files):
+        text = convert_file(cf)
+        if text:
+            (output_dir / f"{i:02d}-{make_slug(cf.stem)}.md").write_text(
+                text, encoding="utf-8"
+            )
+    if not keep:
+        shutil.move(str(folder), str(ORIGINALS_DIR / folder.name))
+    return True
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--dry", action="store_true")
+    parser.add_argument("--no-index", action="store_true")
+    parser.add_argument("--keep", action="store_true")
+    args = parser.parse_args()
+
+    files, folders = [], []
+    for f in sorted(INBOX_DIR.iterdir()):
+        if f.is_file() and f.suffix.lower() in SUPPORTED_EXTENSIONS:
+            files.append(f)
+        elif f.is_dir() and not f.name.startswith('.'):
+            folders.append(f)
+
+    processed = 0
+    for f in files:
+        if process_file(f, args.dry, args.keep):
+            processed += 1
+    for d in folders:
+        if process_folder(d, args.dry, args.keep):
+            processed += 1
+
+    if processed > 0 and not args.no_index and not args.dry:
+        subprocess.run([sys.executable, "-u",
+                        str(PROJECT_ROOT / "scripts" / "ingest-sources.py")],
+                       cwd=str(PROJECT_ROOT))
+</code></pre>
+    </div>
+
+    <!-- SCRIPT: ingest-sources -->
+    <h2 id="script-ingest"><span class="icon">🧠</span>ingest-sources.py <span class="badge badge-teal">Векторная БД</span></h2>
+    <p>
+      Индексирует все Markdown-файлы из <code class="inline">sources/markdown/</code> в локальное
+      numpy-хранилище. Использует модель <strong>Qwen3-Embedding-0.6B</strong> (запускается локально,
+      без отправки данных в облако). Отслеживает MD5-хэши файлов — переиндексирует только изменившиеся.
+    </p>
+
+    <h3>Параметры чанкинга</h3>
+    <div class="cards">
+      <div class="card">
+        <h4>Размер чанка</h4>
+        <p>800 символов — оптимально для семантического поиска по абзацам.</p>
+      </div>
+      <div class="card">
+        <h4>Перехлёст</h4>
+        <p>200 символов — контекст между соседними чанками сохраняется.</p>
+      </div>
+    </div>
+    <p>
+      Границы чанков ищутся по двойным переводам строк (<code class="inline">\n\n</code>)
+      или точкам — чтобы не разрывать мысль на полуслове.
+    </p>
+
+    <h3>Запуск</h3>
+    <div class="cmd">
+      <span class="prompt">$ </span>python scripts/ingest-sources.py<br>
+      <span class="prompt">$ </span>python scripts/ingest-sources.py <span class="flag">--force</span>             <span class="comment"># переиндексировать всё</span><br>
+      <span class="prompt">$ </span>python scripts/ingest-sources.py <span class="flag">--only</span> book-4-tom-1  <span class="comment"># только одну коллекцию</span><br>
+      <span class="prompt">$ </span>python scripts/ingest-sources.py <span class="flag">--exclude</span> voina-i-mir  <span class="comment"># исключить файл</span>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        scripts/ingest-sources.py
+      </div>
+<pre><code class="language-python">#!/usr/bin/env python3
+"""Индексация markdown-источников в numpy-хранилище для векторного поиска.
+
+Каждая подпапка sources/markdown/ — отдельная коллекция.
+Файлы в корне sources/markdown/ попадают в коллекцию 'general'.
+"""
+
+import hashlib
+import json
+import numpy as np
+from pathlib import Path
+from sentence_transformers import SentenceTransformer
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+SOURCES_DIR  = PROJECT_ROOT / "sources" / "markdown"
+INDEX_DIR    = PROJECT_ROOT / ".vectorindex"
+
+CHUNK_SIZE    = 800   # символов
+CHUNK_OVERLAP = 200   # перехлёст
+MODEL_NAME    = "Qwen/Qwen3-Embedding-0.6B"
+BATCH_SIZE    = 64
+
+
+def chunk_text(text: str, source_file: str) -> list[dict]:
+    """Разбивает текст на чанки с умным поиском границ."""
+    chunks, pos, idx = [], 0, 0
+    while pos < len(text):
+        end = pos + CHUNK_SIZE
+        slice_ = text[pos:end]
+        if end < len(text):
+            # Граница по абзацу или предложению
+            p = slice_.rfind("\n\n")
+            if p > CHUNK_SIZE // 2:
+                end, slice_ = pos + p + 2, text[pos:pos + p + 2]
+            else:
+                d = slice_.rfind(". ")
+                if d > CHUNK_SIZE // 2:
+                    end, slice_ = pos + d + 2, text[pos:pos + d + 2]
+        if slice_.strip():
+            chunks.append({
+                "id": f"{source_file}::chunk_{idx}",
+                "text": slice_.strip(),
+                "source": source_file,
+                "chunk_index": idx,
+                "char_offset": pos,
+            })
+            idx += 1
+        pos = end - CHUNK_OVERLAP
+
+    return chunks
+
+
+def save_collection(col_name: str, chunks: list[dict], embeddings: np.ndarray):
+    """Сохраняет коллекцию: embeddings.npy + metadata.json"""
+    col_dir = INDEX_DIR / col_name
+    col_dir.mkdir(parents=True, exist_ok=True)
+    np.save(col_dir / "embeddings.npy", embeddings)
+    (col_dir / "metadata.json").write_text(
+        json.dumps(chunks, ensure_ascii=False), encoding="utf-8"
+    )
+
+
+def main():
+    model = SentenceTransformer(MODEL_NAME)
+    files = sorted(SOURCES_DIR.rglob("*.md"))
+
+    # Группируем по коллекциям (папкам)
+    groups: dict[str, list[Path]] = {}
+    for f in files:
+        rel = f.relative_to(SOURCES_DIR)
+        col = rel.parts[0] if len(rel.parts) > 1 else "general"
+        groups.setdefault(col, []).append(f)
+
+    for col_name, col_files in sorted(groups.items()):
+        all_chunks = []
+        for fpath in col_files:
+            text = fpath.read_text(encoding="utf-8")
+            all_chunks.extend(
+                chunk_text(text, str(fpath.relative_to(SOURCES_DIR)))
+            )
+
+        texts = [c["text"] for c in all_chunks]
+        embeddings = np.vstack([
+            model.encode(texts[i:i+BATCH_SIZE],
+                         normalize_embeddings=True,
+                         show_progress_bar=False)
+            for i in range(0, len(texts), BATCH_SIZE)
+        ])
+
+        save_collection(col_name, all_chunks, embeddings)
+        print(f"[{col_name}]: {len(all_chunks)} чанков сохранено")
+</code></pre>
+    </div>
+
+    <!-- SCRIPT: search-sources -->
+    <h2 id="script-search"><span class="icon">🔍</span>search-sources.py <span class="badge badge-teal">Поиск</span></h2>
+    <p>
+      Семантический поиск по проиндексированным источникам. Вычисляет cosine similarity
+      (dot product нормализованных векторов) между запросом и всеми чанками,
+      возвращает top-K наиболее релевантных фрагментов.
+    </p>
+
+    <h3>Запуск</h3>
+    <div class="cmd">
+      <span class="prompt">$ </span>python scripts/search-sources.py "защитные механизмы психики"<br>
+      <span class="prompt">$ </span>python scripts/search-sources.py "травма" <span class="flag">--top-k</span> 7<br>
+      <span class="prompt">$ </span>python scripts/search-sources.py "прощение" <span class="flag">--collection</span> book-4-tom-2<br>
+      <span class="prompt">$ </span>python scripts/search-sources.py <span class="flag">--list</span>              <span class="comment"># список коллекций</span>
+    </div>
+
+    <div class="code-block">
+      <div class="code-header">
+        <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+        scripts/search-sources.py
+      </div>
+<pre><code class="language-python">#!/usr/bin/env python3
+"""Семантический поиск по проиндексированным источникам (numpy-хранилище).
+
+Cosine similarity = dot product нормализованных векторов.
+Поддерживает поиск по конкретной коллекции (--collection) или по всем сразу.
+"""
+
+import json
+import numpy as np
+from pathlib import Path
+from sentence_transformers import SentenceTransformer
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+INDEX_DIR    = PROJECT_ROOT / ".vectorindex"
+MODEL_NAME   = "Qwen/Qwen3-Embedding-0.6B"
+
+
+def load_collection(col_dir: Path):
+    emb_file  = col_dir / "embeddings.npy"
+    meta_file = col_dir / "metadata.json"
+    if not emb_file.exists():
+        return None
+    return (
+        json.loads(meta_file.read_text(encoding="utf-8")),
+        np.load(emb_file)
+    )
+
+
+def search(query: str, top_k: int = 5, collection: str = None):
+    # Загружаем коллекции
+    collections = {}
+    for d in sorted(INDEX_DIR.iterdir()):
+        if d.is_dir():
+            data = load_collection(d)
+            if data:
+                collections[d.name] = data
+
+    # Фильтруем если нужна конкретная
+    if collection:
+        collections = {collection: collections[collection]}
+
+    # Эмбеддинг запроса
+    model = SentenceTransformer(MODEL_NAME)
+    q_emb = model.encode([query], normalize_embeddings=True)[0]
+
+    # Поиск по всем коллекциям
+    results = []
+    for col_name, (metadata, embeddings) in collections.items():
+        scores = embeddings @ q_emb           # cosine similarity
+        top_idx = np.argsort(scores)[::-1][:top_k]
+        for idx in top_idx:
+            results.append({
+                "collection": col_name,
+                "source":     metadata[idx]["source"],
+                "text":       metadata[idx]["text"],
+                "score":      float(scores[idx]),
+            })
+
+    # Глобальный top-k
+    results.sort(key=lambda x: x["score"], reverse=True)
+    return results[:top_k]
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("query", nargs="?")
+    parser.add_argument("--top-k", type=int, default=5)
+    parser.add_argument("--collection", "-c")
+    parser.add_argument("--list", action="store_true")
+    args = parser.parse_args()
+
+    if args.list:
+        for d in sorted(INDEX_DIR.iterdir()):
+            data = load_collection(d)
+            if data:
+                print(f"  {d.name}: {len(data[0])} чанков")
+    elif args.query:
+        for r in search(args.query, args.top_k, args.collection):
+            print(f"\n### [{r['collection']}] {r['source']}  (score: {r['score']:.3f})")
+            print(r["text"])
+            print("---")
+</code></pre>
+    </div>
+
+    <!-- HOW TO USE -->
+    <h2 id="howto-add"><span class="icon">📥</span>Как добавить книгу</h2>
+
+    <h3>Вариант 1 — одиночный файл</h3>
+    <div class="cmd">
+      <span class="comment"># 1. Положите файл в inbox/</span><br>
+      <span class="prompt">$ </span>cp my-book.pdf inbox/<br><br>
+      <span class="comment"># 2. Запустите обработку</span><br>
+      <span class="prompt">$ </span>python scripts/process-inbox.py
+    </div>
+
+    <h3>Вариант 2 — папка с главами (HTML)</h3>
+    <div class="cmd">
+      <span class="comment"># Структура папки</span><br>
+      inbox/<br>
+      └── Моя книга/<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;├── Глава 1.html<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;├── Глава 2.html<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;└── Глава 3.html<br><br>
+      <span class="prompt">$ </span>python scripts/process-inbox.py
+    </div>
+
+    <h2 id="howto-search"><span class="icon">🔍</span>Поиск по источникам</h2>
+    <div class="cmd">
+      <span class="prompt">$ </span>python scripts/search-sources.py "детская травма и взрослые отношения"<br>
+      <span class="prompt">$ </span>python scripts/search-sources.py "прощение" <span class="flag">--collection</span> book-4-tom-2 <span class="flag">--top-k</span> 10
+    </div>
+
+    <h2 id="howto-index"><span class="icon">🔄</span>Повторная индексация</h2>
+    <div class="cmd">
+      <span class="prompt">$ </span>python scripts/ingest-sources.py               <span class="comment"># только изменившиеся</span><br>
+      <span class="prompt">$ </span>python scripts/ingest-sources.py <span class="flag">--force</span>        <span class="comment"># полная переиндексация</span><br>
+      <span class="prompt">$ </span>python scripts/ingest-sources.py <span class="flag">--only</span> general  <span class="comment"># одна коллекция</span>
+    </div>
+
+    <h2 id="howto-deps"><span class="icon">📦</span>Зависимости</h2>
+    <div class="cmd">
+      <span class="prompt">$ </span>pip install sentence-transformers numpy torch markitdown pypdfium2
+    </div>
+    <p style="color:var(--text2); font-size:0.88rem;">
+      Модель <strong>Qwen3-Embedding-0.6B</strong> (~600MB) скачивается автоматически при первом запуске
+      с Hugging Face и кэшируется локально. Интернет нужен только при первой загрузке.
+      Все вычисления выполняются на вашем компьютере — данные никуда не отправляются.
+    </p>
+
+    <a href="#top" class="back-top">↑ Наверх</a>
+
+    <footer>
+      <p>
+        <a href="https://github.com/DmitriyAlergant/claude-book-writer" target="_blank">
+          github.com/DmitriyAlergant/claude-book-writer
+        </a>
+        &nbsp;·&nbsp; Рабочее пространство со-авторства с Claude AI
+      </p>
+    </footer>
+
+  </main>
+</div>
+</body>
+</html>

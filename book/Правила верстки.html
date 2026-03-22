@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Правила вёрстки — Книга 4 «Радикальное исцеление души»</title>
+<style>
+:root {
+  --ink: #1c1c1e;
+  --gold: #a07830;
+  --gold-light: #d4a853;
+  --bg: #f7f5f0;
+  --surface: #ffffff;
+  --border: #e2ddd5;
+  --muted: #6b6560;
+  --accent-bg: #f0ebe0;
+  --bq-bg: #faf8f3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Georgia, 'Times New Roman', serif; background: var(--bg); color: var(--ink); font-size: 16px; line-height: 1.8; }
+.container { max-width: 820px; margin: 0 auto; padding: 48px 32px 100px; }
+
+h1 { font-size: 1.6em; text-align: center; margin: 0 0 8px; }
+.subtitle { text-align: center; font-size: .95em; color: var(--muted); margin-bottom: 40px; }
+
+h2 { font-size: 1.15em; margin: 40px 0 12px; border-left: 4px solid var(--gold); padding-left: 14px; color: var(--ink); }
+h3 { font-size: 1em; font-weight: bold; margin: 24px 0 8px; color: var(--ink); }
+h4 { font-size: .95em; font-weight: bold; margin: 18px 0 6px; color: var(--muted); }
+
+p { margin-bottom: .9em; }
+ul, ol { margin: 0 0 1em 24px; }
+li { margin-bottom: .5em; }
+code { font-family: 'Consolas', 'Courier New', monospace; font-size: .88em; background: #eee; padding: 2px 5px; border-radius: 3px; }
+
+.rule-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--gold);
+  padding: 18px 22px;
+  margin: 18px 0;
+  border-radius: 2px;
+}
+.rule-box .lbl { font-family: Arial, sans-serif; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--gold); font-weight: bold; margin-bottom: 10px; }
+
+.example { background: var(--bq-bg); border-left: 3px solid var(--gold-light); padding: 12px 16px; margin: 12px 0; font-size: .92em; }
+.example code { background: none; padding: 0; }
+
+table.spec { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .92em; }
+table.spec th { background: var(--ink); color: var(--gold-light); font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 1px; text-transform: uppercase; padding: 8px 10px; text-align: left; }
+table.spec td { padding: 8px 10px; border: 1px solid var(--border); vertical-align: top; }
+table.spec tr:nth-child(even) td { background: var(--bq-bg); }
+
+.ornament { text-align: center; color: var(--gold-light); margin: 30px 0; letter-spacing: 8px; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>ПРАВИЛА ВЁРСТКИ</h1>
+<p class="subtitle">Книга 4 «Радикальное исцеление души» — Том 1 и Том 2<br>
+Образец оформления: Книга 3 «Призвание и Путь Целителя»<br>
+Версия: 21.03.2026</p>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2>1. ФОРМАТ И РАЗМЕРЫ</h2>
+<!-- ═══════════════════════════════════════════ -->
+
+<table class="spec">
+<tr><th>Параметр</th><th>Значение</th><th>Примечание</th></tr>
+<tr><td>Размер страницы</td><td><strong>155 × 217 мм</strong></td><td>Формат Книги 3 (близок к A5)</td></tr>
+<tr><td>Поля — верх</td><td>22 мм</td><td>Включает зону колонтитула</td></tr>
+<tr><td>Поля — низ</td><td>28 мм</td><td>Включает зону номера страницы</td></tr>
+<tr><td>Поля — внешнее</td><td>18 мм</td><td>Правое для нечётных, левое для чётных</td></tr>
+<tr><td>Поля — внутреннее (корешок)</td><td>22 мм</td><td>Левое для нечётных, правое для чётных</td></tr>
+<tr><td>Отступ заголовков от краёв</td><td>8 мм дополнительно</td><td>Слева и справа от текстового блока</td></tr>
+</table>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2>2. ТИПОГРАФИКА</h2>
+<!-- ═══════════════════════════════════════════ -->
+
+<table class="spec">
+<tr><th>Элемент</th><th>Шрифт</th><th>Размер (pt)</th><th>Особенности</th></tr>
+<tr><td>Основной текст</td><td>Georgia / Times New Roman</td><td>10</td><td>line-height: 1.65; text-align: justify; text-indent: 1.2em</td></tr>
+<tr><td>Метка раздела (<code>.sec-label</code>)</td><td>Arial</td><td>7</td><td>UPPERCASE, letter-spacing: 2px, цвет: золотой</td></tr>
+<tr><td>Заголовок раздела (<code>h2.sec</code>)</td><td>Georgia</td><td>11</td><td>bold, золотая линия слева 3px</td></tr>
+<tr><td>Подзаголовок (<code>h3.ssec</code>)</td><td>Georgia</td><td>10</td><td>bold</td></tr>
+<tr><td>Эпиграф (<code>.eq</code>)</td><td>Georgia</td><td>9.5</td><td>italic, цвет: #3a2c18</td></tr>
+<tr><td>Источник эпиграфа (<code>.esrc</code>)</td><td>Arial</td><td>7</td><td>цвет: приглушённый</td></tr>
+<tr><td>Цитата (<code>blockquote.pq</code>)</td><td>Georgia</td><td>9.5</td><td>italic, золотая линия слева, фон акцентный</td></tr>
+<tr><td>Колонтитул верхний</td><td>Arial</td><td>7</td><td>UPPERCASE, letter-spacing: 1.5px, золотой</td></tr>
+<tr><td>Номер страницы</td><td>Georgia</td><td>9</td><td>По центру внизу, цвет: приглушённый</td></tr>
+</table>
+
+<div class="rule-box">
+<div class="lbl">Правило первого абзаца</div>
+<p>Первый абзац после заголовка, орнамента, блока-принципа, блока-заметки, эпиграфа или цитаты — <strong>без красной строки</strong> (text-indent: 0). Все остальные абзацы — с отступом 1.2em.</p>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2>3. СТРУКТУРА И НУМЕРАЦИЯ РАЗДЕЛОВ</h2>
+<!-- ═══════════════════════════════════════════ -->
+
+<h3>3.1. Общая иерархия книги</h3>
+
+<div class="example">
+<strong>Книга 4 · Радикальное исцеление души</strong><br>
+├── <strong>Том 1</strong> «Эго: трагедия и иллюзия отделённости»<br>
+│&nbsp;&nbsp;&nbsp;├── Часть I (Главы 1–7) — Диагноз<br>
+│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── Введение (разделы I–VII)<br>
+│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── Глава 1 (разделы I–XI)<br>
+│&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── Глава 2 … Глава 7<br>
+│&nbsp;&nbsp;&nbsp;└── Часть II (Главы 8–13) — Инструменты<br>
+│&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── Глава 8 … Глава 13<br>
+├── <strong>Том 2</strong> «От диагноза к трансформации»<br>
+│&nbsp;&nbsp;&nbsp;├── Глава 1 (разделы I–V)<br>
+│&nbsp;&nbsp;&nbsp;├── Глава 2 … Глава 11<br>
+│&nbsp;&nbsp;&nbsp;└── …<br>
+</div>
+
+<h3>3.2. Система нумерации (на примере Тома 2)</h3>
+
+<p>Трёхуровневая нумерация: <strong>Глава.Раздел.Подраздел</strong></p>
+
+<table class="spec">
+<tr><th>Уровень</th><th>HTML-класс</th><th>Формат нумерации</th><th>Пример</th></tr>
+<tr><td>Метка раздела</td><td><code>.sec-label</code></td><td>«Раздел [римская] · Глава [арабская]»</td><td>Раздел II · Глава 1</td></tr>
+<tr><td>Заголовок раздела</td><td><code>h2.sec</code></td><td>ВЕРХНИЙ РЕГИСТР, без номера</td><td>ДУХОВНЫЙ ОБХОД (SPIRITUAL BYPASSING)</td></tr>
+<tr><td>Подзаголовок</td><td><code>h3.ssec</code></td><td>[Глава].[Раздел].[Номер]. Название</td><td>1.2.1. Первая форма: «Всё есть иллюзия»</td></tr>
+</table>
+
+<div class="rule-box">
+<div class="lbl">Правило нумерации</div>
+<p><strong>Метки разделов:</strong> используют римские цифры (I, II, III, IV …) с указанием контекста — «Раздел III · Глава 4» или «Вступление · Глава 1».</p>
+<p><strong>Подзаголовки h3:</strong> используют арабскую десятичную нумерацию вида <code>Г.Р.П.</code> — номер главы, номер раздела, номер подраздела. Пример: <code>1.3.2.</code> = Глава 1, Раздел III, подраздел 2.</p>
+<p><strong>Разделы Введения (Том 1):</strong> нумеруются римскими цифрами без десятичного номера: «Раздел I · Введение», «Раздел II · Введение» и т.д. Подзаголовки Введения не имеют числовой нумерации.</p>
+</div>
+
+<h3>3.3. Специальные элементы структуры</h3>
+
+<table class="spec">
+<tr><th>Элемент</th><th>Когда используется</th><th>Примечание</th></tr>
+<tr><td><strong>Титульная страница</strong> (<code>.title-page</code>)</td><td>Начало каждой главы / тома</td><td>Тёмный фон, золотые акценты. Всегда на отдельной странице.</td></tr>
+<tr><td><strong>Разделитель глав</strong> (<code>.chapter-divider</code>)</td><td>Между Введением и Главой 1 (в файлах, объединяющих несколько глав)</td><td>Тёмная полоса, break-before: page</td></tr>
+<tr><td><strong>Орнамент</strong> (<code>.ornament</code>)</td><td>Между разделами</td><td>✦ ✦ ✦ — разделитель смысловых блоков</td></tr>
+<tr><td><strong>Крест</strong> (<code>.epigraph-cross</code>)</td><td>Перед блоком эпиграфов в начале главы</td><td>Символ ✠</td></tr>
+<tr><td><strong>Итог главы</strong> (<code>.conclusion-block</code>)</td><td>В конце каждой главы</td><td>Тёмный блок с золотым заголовком</td></tr>
+</table>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2>4. КАТАЛОГ БЛОЧНЫХ ЭЛЕМЕНТОВ</h2>
+<!-- ═══════════════════════════════════════════ -->
+
+<p>Все блочные элементы, используемые в тексте. Каждый имеет строгие правила оформления.</p>
+
+<table class="spec">
+<tr><th>Класс</th><th>Назначение</th><th>Оформление</th></tr>
+<tr><td><code>.epigraph-block</code> / <code>.epigraph</code></td><td>Блок эпиграфов в начале главы или раздела</td><td>Золотая линия слева, фон #faf8f3</td></tr>
+<tr><td><code>blockquote.pq</code></td><td>Цитата в тексте</td><td>Золотая линия слева, акцентный фон, italic</td></tr>
+<tr><td><code>.box-principle</code></td><td>Ключевой принцип / тезис</td><td>Рамка + золотая линия сверху</td></tr>
+<tr><td><code>.box-note</code></td><td>Примечание / дополнение</td><td>Оранжевая линия слева, тёплый фон</td></tr>
+<tr><td><code>.box-author</code></td><td>Авторский комментарий</td><td>Синяя линия слева, голубой фон</td></tr>
+<tr><td><code>.reader-note</code></td><td>Обращение к читателю</td><td>Тёмный блок, центрированный текст</td></tr>
+<tr><td><code>.echo-block</code></td><td>Эхо / резонанс между традициями</td><td>Золотая линия слева, светлый фон</td></tr>
+<tr><td><code>.conclusion-block</code></td><td>Итог главы</td><td>Тёмный блок, золотой заголовок</td></tr>
+<tr><td><code>.afterword</code></td><td>Послесловие / переход к следующей главе</td><td>Светлый фон, рамка</td></tr>
+<tr><td><code>.practice-box</code></td><td>Практическое упражнение (Том 2)</td><td>Рамка + золотая линия слева, нумерованные шаги</td></tr>
+<tr><td><code>.stage-item</code></td><td>Этап процесса (Том 2)</td><td>Рамка + золотая линия слева, метка этапа</td></tr>
+<tr><td><code>.model-item</code></td><td>Модель / подход (Том 2)</td><td>Золотая линия слева, метка, ключевой вопрос</td></tr>
+</table>
+
+<h3>4.1. Таблицы</h3>
+
+<table class="spec">
+<tr><th>Класс</th><th>Назначение</th></tr>
+<tr><td><code>.nav-table</code></td><td>Навигационная таблица глав / разделов</td></tr>
+<tr><td><code>.terms-table</code></td><td>Глоссарий терминов</td></tr>
+<tr><td><code>.matrix-table</code></td><td>Матрица сравнения (Том 2)</td></tr>
+<tr><td><code>.diag-table</code></td><td>Диагностическая таблица (Том 2)</td></tr>
+<tr><td><code>.zone-table</code></td><td>Таблица зон / уровней (Том 2)</td></tr>
+</table>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2>5. ПРАВИЛА РАЗРЫВОВ СТРАНИЦ</h2>
+<!-- ═══════════════════════════════════════════ -->
+
+<div class="rule-box">
+<div class="lbl">Правило целостности блоков (обязательное)</div>
+<p>Вертикальные разрывы страницы <strong>запрещены</strong> внутри следующих элементов. Если элемент не помещается на текущей странице целиком — он переносится на следующую страницу.</p>
+<ul>
+<li><strong>Абзацы</strong> (<code>p</code>) — orphans: 99; widows: 99; break-inside: avoid</li>
+<li><strong>Таблицы</strong> — все типы: <code>.nav-table</code>, <code>.terms-table</code>, <code>.matrix-table</code>, <code>.diag-table</code>, <code>.zone-table</code></li>
+<li><strong>Выделенные блоки</strong> — <code>.box-principle</code>, <code>.box-note</code>, <code>.box-author</code>, <code>.reader-note</code>, <code>.echo-block</code>, <code>.practice-box</code>, <code>.stage-item</code>, <code>.model-item</code></li>
+<li><strong>Эпиграфы</strong> — <code>.epigraph-block</code>, <code>.epigraph</code></li>
+<li><strong>Цитаты</strong> — <code>blockquote.pq</code></li>
+<li><strong>Итог главы</strong> — <code>.conclusion-block</code></li>
+<li><strong>Послесловие</strong> — <code>.afterword</code></li>
+<li><strong>Орнаменты</strong> — <code>.ornament</code></li>
+</ul>
+</div>
+
+<div class="rule-box">
+<div class="lbl">Правило заголовков</div>
+<ul>
+<li>Заголовок <strong>не может</strong> оказаться последним элементом на странице — за ним должен следовать хотя бы один абзац (<code>break-after: avoid</code>).</li>
+<li>CSS: <code>.sec-label</code>, <code>h2.sec</code>, <code>h3.ssec</code> — все с <code>break-after: avoid</code>.</li>
+</ul>
+</div>
+
+<div class="rule-box">
+<div class="lbl">Правило принудительных разрывов</div>
+<ul>
+<li><strong>Титульная страница</strong> — всегда на отдельной странице (<code>page-break-after: always</code>).</li>
+<li><strong>Разделитель глав</strong> (<code>.chapter-divider</code>) — всегда начинается с новой страницы (<code>break-before: page</code>).</li>
+</ul>
+</div>
+
+<div class="rule-box">
+<div class="lbl">Правило оставшегося пространства</div>
+<p>Когда блок переносится на следующую страницу, оставшееся пространство предыдущей страницы заполняется за счёт увеличенных межабзацных отступов. Текст на странице должен распределяться равномерно, а не «прижиматься» к верхнему краю с пустотой внизу.</p>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2>6. ПРАВИЛА ОФОРМЛЕНИЯ ЗАГОЛОВКОВ</h2>
+<!-- ═══════════════════════════════════════════ -->
+
+<div class="rule-box">
+<div class="lbl">Правило боковых отступов (обязательное)</div>
+<p>Все заголовки и метки разделов имеют <strong>дополнительные боковые отступы 8 мм</strong> от левого и правого краёв текстового блока. Это визуально отделяет заголовки от основного текста и создаёт «воздух».</p>
+<p>Применяется к: <code>.sec-label</code>, <code>h2.sec</code>, <code>h3.ssec</code>, <code>.cd-title</code>, <code>.cd-sub</code>, <code>.conclusion-block h2</code>.</p>
+</div>
+
+<p>Реализация в CSS:</p>
+<div class="example">
+<code>--heading-inset: 8mm;</code><br><br>
+<code>.sec-label { padding-left: var(--heading-inset); padding-right: var(--heading-inset); }</code><br>
+<code>h2.sec { padding-left: calc(var(--heading-inset) + 10px); padding-right: var(--heading-inset); }</code><br>
+<code>h3.ssec { padding-left: var(--heading-inset); padding-right: var(--heading-inset); }</code>
+</div>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2>7. ЦВЕТОВАЯ ПАЛИТРА</h2>
+<!-- ═══════════════════════════════════════════ -->
+
+<table class="spec">
+<tr><th>Переменная</th><th>Цвет</th><th>Использование</th></tr>
+<tr><td><code>--ink</code></td><td>#1c1c1e</td><td>Основной текст, тёмные блоки</td></tr>
+<tr><td><code>--gold</code></td><td>#a07830</td><td>Метки разделов, линии у заголовков, акценты</td></tr>
+<tr><td><code>--gold-light</code></td><td>#d4a853</td><td>Орнаменты, подзаголовки на тёмном фоне</td></tr>
+<tr><td><code>--bg</code></td><td>#f7f5f0 (экран) / #ffffff (печать)</td><td>Фон страницы</td></tr>
+<tr><td><code>--surface</code></td><td>#ffffff</td><td>Фон карточек-блоков</td></tr>
+<tr><td><code>--border</code></td><td>#e2ddd5</td><td>Рамки блоков, ячеек таблиц</td></tr>
+<tr><td><code>--muted</code></td><td>#6b6560</td><td>Вторичный текст, источники</td></tr>
+<tr><td><code>--accent-bg</code></td><td>#f0ebe0</td><td>Фон цитат</td></tr>
+<tr><td><code>--bq-bg</code></td><td>#faf8f3</td><td>Фон эпиграфов, таблиц (чётные строки)</td></tr>
+<tr><td><code>--cb-bg</code></td><td>#f0f4fc</td><td>Фон авторских блоков</td></tr>
+<tr><td><code>--cb-border</code></td><td>#1a4a8a</td><td>Линия авторских блоков</td></tr>
+<tr><td><code>--cb2-bg</code></td><td>#fff6ed</td><td>Фон примечаний</td></tr>
+<tr><td><code>--cb2-border</code></td><td>#c05a00</td><td>Линия примечаний</td></tr>
+</table>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2>8. КОЛОНТИТУЛЫ</h2>
+<!-- ═══════════════════════════════════════════ -->
+
+<table class="spec">
+<tr><th>Позиция</th><th>Содержание</th></tr>
+<tr><td>Верхний колонтитул (нечётные стр.)</td><td>«Книга 4 · Радикальное исцеление души · Том [N]»</td></tr>
+<tr><td>Верхний колонтитул (чётные стр.)</td><td>Название текущей главы (например: «Глава 1 · Библейская картина грехопадения»)</td></tr>
+<tr><td>Нижний колонтитул</td><td>Номер страницы по центру</td></tr>
+<tr><td>Титульная страница</td><td>Без колонтитулов и номера страницы</td></tr>
+</table>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2>9. ПОРЯДОК ЭЛЕМЕНТОВ НА ТИТУЛЬНОЙ СТРАНИЦЕ</h2>
+<!-- ═══════════════════════════════════════════ -->
+
+<p>Каждая глава (или группа глав) начинается с титульной страницы. Последовательность элементов:</p>
+
+<ol>
+<li><code>.tp-school</code> — «ШКОЛА ДУХОВНОЙ ПСИХОЛОГИИ»</li>
+<li><code>.tp-authors</code> — «Марк Алергант · Оксана Кошкина»</li>
+<li><code>.tp-series</code> — «КНИГА 4 · РАДИКАЛЬНОЕ ИСЦЕЛЕНИЕ ДУШИ · ТОМ [N]»</li>
+<li><code>.tp-booksub</code> — Подзаголовок тома (курсив)</li>
+<li><code>.tp-chapnum</code> — Номер главы / части (например: «Часть I · Глава 1» или «Том 2 · Глава 5»)</li>
+<li><code>.tp-title</code> — Название главы (крупный шрифт)</li>
+<li><code>.tp-sub</code> — Подзаголовок главы (курсив)</li>
+<li><code>.tp-sub2</code> — Дополнительная строка (опционально)</li>
+<li><code>.tp-year</code> — «2026»</li>
+</ol>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2>10. ПОРЯДОК ЭЛЕМЕНТОВ ВНУТРИ ГЛАВЫ</h2>
+<!-- ═══════════════════════════════════════════ -->
+
+<p>Типичная последовательность элементов в начале главы:</p>
+
+<ol>
+<li><strong>Титульная страница</strong> (<code>.title-page</code>)</li>
+<li><strong>Крест и эпиграфы</strong> (<code>.epigraph-cross</code> + <code>.epigraph-block</code>)</li>
+<li><strong>Орнамент</strong> (<code>.ornament</code>)</li>
+<li><strong>Ключевые термины</strong> (если есть) — <code>.box-principle</code> с <code>.terms-table</code></li>
+<li><strong>Орнамент</strong></li>
+<li><strong>Разделы</strong>: <code>.sec-label</code> → <code>h2.sec</code> → текст → подразделы <code>h3.ssec</code></li>
+<li>… (разделы, разделённые орнаментами)</li>
+<li><strong>Итог главы</strong> (<code>.conclusion-block</code>)</li>
+<li><strong>Орнамент</strong> (завершающий)</li>
+</ol>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<h2>11. ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ К СБОРКЕ</h2>
+<!-- ═══════════════════════════════════════════ -->
+
+<h3>11.1. Исходные файлы</h3>
+<ul>
+<li>Каждая глава — отдельный HTML-файл в папке <code>ФИНАЛ 999/HTML+/</code> (Том 1) или <code>book/BOOK4-TOM2/</code> (Том 2)</li>
+<li>Именование Тома 1: <code>1+В.html</code> (Введение + Гл.1), <code>Глава_2_финал.html</code>, <code>3.html</code> … <code>13.html</code></li>
+<li>Именование Тома 2: <code>Глава_NN_Том2_Название_РЕДАКЦИЯ.html</code></li>
+</ul>
+
+<h3>11.2. Инструмент рендеринга</h3>
+<ul>
+<li>Playwright (Chromium) → PDF</li>
+<li>Скрипт сборки: <code>scripts/build_book_proof.py</code></li>
+<li>Фоновые блоки: обязательно <code>print_background: true</code> и <code>-webkit-print-color-adjust: exact</code></li>
+</ul>
+
+<h3>11.3. Обработка при сборке</h3>
+<ul>
+<li>Удалять артефакты браузерной печати: строки <code>file:///</code>, даты, <code>&lt;footer class="chap-footer"&gt;</code></li>
+<li>Извлекать содержимое <code>&lt;body&gt;</code> из исходных HTML, оборачивать в книжный шаблон с CSS вёрстки</li>
+<li>Применять единый CSS (зафиксированный в данном документе) ко всем главам</li>
+</ul>
+
+<div class="ornament">✦ ✦ ✦</div>
+
+<p style="text-align:center; color:var(--muted); font-size:.88em; margin-top:40px;">
+Документ составлен 21.03.2026<br>
+Книга 4 «Радикальное исцеление души» — Марк Алергант, Оксана Кошкина<br>
+Школа Духовной Психологии · © 2026
+</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,29 @@
+# OS
+.DS_Store
+
+# Editors
+*.swp
+*.swo
+*~
+.obsidian/
+
+# Node
+node_modules/
+
+# Source files (keep local only)
+sources/originals/
+sources/markdown/
+inbox/
+
+# Vector DB (local only)
+.chroma/
+
+# Python virtual env
+venv/
+
+# Large PDF/binary files (too big for git)
+book/3. Путь целителя/*.pdf
+book/Book 3/*.pdf
+.vectorindex/
+__pycache__/
+.claude/settings.local.json
